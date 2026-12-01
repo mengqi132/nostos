@@ -46,6 +46,7 @@
 // GPU lock and browser: neither. Cost: one exec, a few milliseconds.
 //
 // Exit codes: the command's (the process becomes it); 2 no command given.
+import spawn from 'cross-spawn';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PROJECT from '../project.mjs';
@@ -80,7 +81,14 @@ if ( cli ) {
 	const [ file, argv ] = appPolicy( cmd, args );
 	// through the shell, which looks the command up in PATH (npm scripts put node_modules/.bin there)
 	if ( file === TASKPOLICY ) process.execve( file, [ file, ...argv ] );
-	else process.execve( '/bin/sh', [ 'sh', '-c', 'exec "$@"', 'sh', cmd, ...args ] );
+	else if ( process.platform === 'win32' ) {
+
+		// Node has no execve on Windows; cross-spawn resolves and escapes npm's command shims.
+		const result = spawn.sync( file, argv, { stdio: 'inherit' } );
+		if ( result.error ) throw result.error;
+		process.exitCode = result.status ?? 1;
+
+	} else process.execve( '/bin/sh', [ 'sh', '-c', 'exec "$@"', 'sh', cmd, ...args ] );
 
 } else if ( enabled && process.env[ QOS ] !== String( process.pid ) && ! process.channel ) {
 
