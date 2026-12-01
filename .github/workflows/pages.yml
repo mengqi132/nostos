@@ -33,6 +33,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
+        with:
+          # A fresh fork has no Pages site yet; create it with this workflow as its source.
+          enablement: true
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
