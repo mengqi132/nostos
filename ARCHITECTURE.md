@@ -144,6 +144,7 @@ The folders, with what each holds. For the files in a folder, run
 | `packages/game/sim/` | The headless rules: the islanders, their actions, needs and places, and the events. |
 | `packages/game/sim/content/` | The game's content as registered definitions. |
 | `packages/game/view/` | The game drawn into the scene. |
+| `packages/game/cyclops/` | The NOSTOS chapter's coast-to-cave blockout, third-person controller and HUD. |
 | `packages/game/ui/` | The player's interface, with its text in `i18n/`. |
 | `tools/` | Checks, captures, probes, profiling and the GPU lock ([Tools](docs/reference/tools.md)). |
 | `tools/kit/` | What the other tools share: servers, captures, image work, the GPU lock and jobs. |

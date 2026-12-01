@@ -702,6 +702,9 @@ the island's or the game's.
   setting made in play does the same.
 - `review` loads the art-review scene instead of the game: one islander walking a loop, the GUI.
   The capture, parity, probe, profile and verify tools load it (`tools/kit/page-query.mjs`).
+- `cyclops` loads the NOSTOS chapter's independent coast-to-cave blockout. WASD moves relative to
+  the third-person camera, Shift walks faster, dragging turns the view, Escape or Space pauses and
+  R restarts. It neither loads nor saves a Ponlai management game.
 - `graphicsStore=on|off` sets whether the page reads and writes the player's graphics settings
   (`app/GraphicsSettings.ts`) and language (`app/LanguageSettings.ts`). It is on by default and
   off in an automated browser, so a capture or a check loads what its address names. Under
@@ -843,6 +846,7 @@ the two equal).
 | `renderLook` | `neutral`, `ponlai` | the app's own | app | the look the render pipeline draws with, over the app's own: `neutral` (the render pipeline's) on the island's page, `ponlai` (the island's) on the test scenes' (debug pages only) |
 | `scene` | `ball`, `empty`, `sea`, `plants` | none | app | the test scene `scenes.html` shows |
 | `review` | named (its value unread) | off (the game) | app | the art-review scene (one islander walking a loop, the GUI) instead of the game |
+| `cyclops` | named (its value unread) | off | app | the NOSTOS cyclops chapter's coast-to-cave blockout instead of the game |
 | `opening` | `title`, `play` | title | app | where the game opens: the title screen, or straight into play |
 | `tier.<setting>` | text | the tier's | render | overrides one setting of the tier (`tier.post.hazeGrid.width=128`) |
 

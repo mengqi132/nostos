@@ -56,11 +56,14 @@ page.detector = null;
 // (packages/game/ui/GameUi.ts) and its front end (the title screen, the pause menu, the settings:
 // packages/game/front/Front.ts); the GUI's Game folder and window.__PONLAI__.game drive the rest.
 // `?review` makes it the art-review scene instead, with one islander walking a loop (the capture,
-// parity and verify tools' page).
-const GAME = ! params.has( 'review' );
+// parity and verify tools' page). `?cyclops` hosts the NOSTOS chapter's independent blockout and
+// third-person controller; neither separate page starts the management game or its front end.
+const CHAPTER = params.has( 'cyclops' );
+const GAME = ! params.has( 'review' ) && ! CHAPTER;
 page.GAME = GAME;
 island.characters = null;
 page.game = null;
+page.chapter = null;
 page.front = null;
 page.titleTurn = false;
 // The bamboo leaves the wind takes off the island (world/FallingLeaves.ts), made once the world
@@ -115,6 +118,12 @@ await startScene( host, { look: PAGE_LOOK, defaults: sceneDefaults( GAME ) }, {
 	async afterAmbient() {
 
 		createVegetation( render, island, { framing: page.framing } );
+		// The chapter's level floor replaces the meadow route; the original bamboo would otherwise
+		// stand through its causeway, doorway and player. Keep the terrain, sea and lighting intact.
+		if ( CHAPTER ) {
+			island.bamboo.culms.visible = false;
+			island.bamboo.leaves.visible = false;
+		}
 		if ( GAME ) {
 
 			// loaded only here, so the art-review page does not carry the game's code
@@ -145,13 +154,25 @@ await startScene( host, { look: PAGE_LOOK, defaults: sceneDefaults( GAME ) }, {
 				lookColours: ( look ) => island.GAME_LOOKS[ look % island.GAME_LOOKS.length ].colours,
 			} );
 
+		} else if ( CHAPTER ) {
+
+			const { Cyclops } = await import( '../packages/game/index.ts' );
+			page.chapter = await Cyclops.start( {
+				scene: render.scene, camera: render.camera, canvas: render.renderer.domElement,
+				onLand: island.onLand, landScale: island.landScale,
+				holdOpaque: ( box ) => holdOpaque( render, island, box ), compileDraws: island.compileDraws,
+			} );
+			page.cameraSettings.mode = 'chapter';
+			island.controls.enabled = false;
+			island.freeControls.enabled = false;
+
 		} else {
 
 			island.characters = new Villagers( await island.buildIslander( island.islanderBuild.proportions ), island.walk, islandSurfaceHeight, island.characterShadow );
 			render.scene.add( island.characters.group );
 
 		}
-		render.mark( 'villagers' );
+		render.mark( CHAPTER ? 'chapter' : 'villagers' );
 
 	},
 	water: () => ( { fields: island.fields, landBox: island.landBox, seaShape: ISLAND_SEA, heldOpaque: island.heldOpaque, plants: island.plants } ),

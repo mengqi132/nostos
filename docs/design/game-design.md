@@ -19,6 +19,7 @@ Contents:
 - [Time and thinking](#time-and-thinking)
 - [Actions and perception](#actions-and-perception): actions, people, building, items, rules and
   beliefs, needs, perception
+- [NOSTOS cyclops chapter](#nostos-cyclops-chapter)
 - [Not now](#not-now)
 - [Open questions](#open-questions)
 
@@ -215,6 +216,15 @@ An islander perceives what a person would, not the world's state:
   to them.
 - **the body**: satiety, hydration and the bag's contents, as numbers.
 - **the time**: the day and the time of day.
+
+## NOSTOS cyclops chapter
+
+The independent chapter at `?cyclops` is a direct-control third-person adventure, not a mode of the
+management game above. Its first blockout proves one route on the generated island: coast, open
+cave doorway, corridor and chamber with a boulder and sheep pen. The player walks with WASD, turns
+the camera by dragging, pauses and restarts. Static collision and route completion are the only
+rules in this slice. Giant perception and stealth, wine, blinding and the sheep escape remain
+unbuilt; the blockout must not imply that they work. The management page and its saves are unchanged.
 
 ## Not now
 

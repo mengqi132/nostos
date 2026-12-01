@@ -33,12 +33,15 @@ export function islandJump( render: RenderParts, island: IslandParts, page: Page
 		async jump( query ) {
 
 			page.timeView.preset = query.get( 'preset' ) ?? 'golden-hour';
-			// the island view's pose, placed as the load places it, on a camera and controls of its own
-			page.framing.poseIslandView( query );
-			controls.clearInput();
-			page.setCameraMode( 'orbit' );
-			page.setCameraView( 'island' );
-			if ( cameraMode( query ) === 'free' ) page.setCameraMode( 'free' );
+			// the chapter owns its player and camera; the island's pages restore their orbit or free view
+			if ( page.chapter ) page.chapter.reset();
+			else {
+				page.framing.poseIslandView( query );
+				controls.clearInput();
+				page.setCameraMode( 'orbit' );
+				page.setCameraView( 'island' );
+				if ( cameraMode( query ) === 'free' ) page.setCameraMode( 'free' );
+			}
 			// the shoal at the query's approach (0 without one), put on it at once
 			await growth.approachNow( Number( query.get( 'approach' ) ?? 0 ) );
 

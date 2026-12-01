@@ -45,6 +45,9 @@ game behind it: [Game design](game-design.md).
 - **No save menu.** The player has no save or load control and no sign that the game was saved.
   The app saves the game itself and resumes it when the page loads (`packages/game/save.ts` says
   when); the title's 继续 is that resume.
+- **The NOSTOS chapter is separate.** The `?cyclops` blockout has only a route objective, controls,
+  pause and completion HUD (`packages/game/cyclops/CyclopsUi.ts`). It uses the same catalogues but
+  does not load 蜃光 or the management game's menus.
 - **Not built yet**: a choice in an islander's bag does nothing beyond marking the slot, and the
   stand-in agent (`packages/game/sim/standin.ts`) never starts a thought from what it hears (an
   agent that hears does: [Speaking](#speaking)).

@@ -14,7 +14,9 @@
 //   idle queue where there is none; the loading screen waits for it, and a lower tier reloads.
 // - A resize keeps the island view's framing on the window's aspect.
 // - Behind the game's title screen the camera turns slowly round the island (`titleTurn`).
+// - The cyclops chapter updates its traveller and third-person camera instead of the island camera.
 // - The keys: Space pauses (the game its own clock), H hides the GUI, R / 1, 2, 3 the camera views.
+//   The chapter's own input handles its keys instead.
 import * as THREE from 'three/webgpu';
 import { DAY_PRESETS, renderEvent, type RenderParts, type SceneContent, type SceneFrameSpec } from '../packages/render/index.ts';
 import { isCameraInputTarget, createIslandFrame, type IslandParts } from '../packages/island/index.ts';
@@ -89,10 +91,12 @@ export function islandFrame( render: RenderParts, island: IslandParts, page: Pag
 						page.shownWind = `${ windTarget.level },${ windTarget.heading }`;
 
 					}
-					// behind the title the camera turns slowly round the island (FrontStart.ts), at the
-					// player's pace: the turn is the menu's, not the scene's
-					if ( page.titleTurn && ! render.paused ) turnRound( render.camera, island.controls.target, rawDt * TITLE_TURN );
-					stages.moveCamera( time, dt, rawDt );
+					// The chapter owns its third-person camera; the review and management pages keep the island's.
+					if ( page.chapter ) page.chapter.update( render.paused ? 0 : rawDt );
+					else {
+						if ( page.titleTurn && ! render.paused ) turnRound( render.camera, island.controls.target, rawDt * TITLE_TURN );
+						stages.moveCamera( time, dt, rawDt );
+					}
 					page.front?.update();
 
 				},
@@ -178,6 +182,8 @@ export function addKeys( render: RenderParts, page: PageParts ): void {
 	addEventListener( 'keydown', ( e ) => {
 
 		if ( e.repeat || e.ctrlKey || e.metaKey || e.altKey || isCameraInputTarget( e.target ) ) return;
+		// The chapter's input owns Space, Escape, R and the movement keys; none of the island views apply.
+		if ( page.chapter ) return;
 		if ( e.code === 'Space' ) {
 
 			e.preventDefault();

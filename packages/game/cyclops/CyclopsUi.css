@@ -1,0 +1,36 @@
+/* The NOSTOS cyclops blockout HUD: route state, concise controls, pause and completion. */
+.nostos-chapter {
+	position: fixed;
+	inset: 0;
+	z-index: 6;
+	pointer-events: none;
+	overflow: hidden;
+	color: #f2ecde;
+	font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-synthesis: none;
+	user-select: none;
+	text-shadow: 0 2px 12px rgba(4, 12, 15, 0.85);
+}
+.nostos-chapter::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(4, 12, 15, 0.5), transparent 25%, transparent 72%, rgba(4, 12, 15, 0.58));
+}
+.nc-heading { position: absolute; top: 30px; left: 36px; }
+.nc-eyebrow { color: #eacd76; font-size: 11px; font-weight: 650; letter-spacing: 0.22em; text-transform: uppercase; }
+.nc-title { margin-top: 6px; font-size: 27px; font-weight: 560; letter-spacing: 0.08em; }
+.nc-objective { position: absolute; top: 32px; left: 50%; width: min(520px, 48vw); transform: translateX(-50%); text-align: center; }
+.nc-zone { color: #eacd76; font-size: 11px; font-weight: 650; letter-spacing: 0.24em; }
+.nc-task { margin-top: 8px; font-size: 16px; letter-spacing: 0.04em; }
+.nc-controls { position: absolute; left: 50%; bottom: 27px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); color: rgba(242, 236, 222, 0.82); font-size: 12px; letter-spacing: 0.055em; text-align: center; }
+.nc-overlay { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: rgba(4, 12, 15, 0); opacity: 0; transition: opacity 180ms ease, background 180ms ease; }
+.nc-overlay.shown { opacity: 1; background: rgba(4, 12, 15, 0.46); }
+.nc-overlay-title { font-size: 34px; font-weight: 520; letter-spacing: 0.1em; }
+.nc-overlay-hint { margin-top: 13px; color: #eacd76; font-size: 13px; letter-spacing: 0.07em; }
+@media (max-width: 700px) {
+	.nc-heading { top: 20px; left: 20px; }
+	.nc-title { font-size: 22px; }
+	.nc-objective { top: 92px; width: calc(100vw - 40px); }
+	.nc-controls { bottom: 20px; font-size: 11px; line-height: 1.7; }
+}

@@ -172,6 +172,29 @@
 			"other": "告急"
 		}
 	},
+	"cyclops": {
+		"eyebrow": "NOSTOS · 巨人岛灰盒 01",
+		"title": "巨人岛",
+		"objective": {
+			"coast": "沿海岸石道找到洞口",
+			"entrance": "穿过门洞，进入巨人洞穴",
+			"interior": "绕过巨石，抵达洞内羊栏",
+			"complete": "路线已打通：海岸 → 洞口 → 洞内"
+		},
+		"zone": {
+			"coast": "海岸",
+			"entrance": "洞口",
+			"interior": "洞内",
+			"complete": "路线完成"
+		},
+		"controls": "WASD 移动 · Shift 快走 · 拖动鼠标转视角 · Esc 暂停 · R 重来",
+		"pause": {
+			"title": "暂停",
+			"hint": "Esc 或空格继续 · R 重来"
+		},
+		"completeTitle": "灰盒路线完成",
+		"restart": "按 R 从海岸重新出发"
+	},
 	"front": {
 		"name": "蓬莱",
 		"load": {

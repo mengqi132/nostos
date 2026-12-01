@@ -173,6 +173,29 @@
 			"other": "in need"
 		}
 	},
+	"cyclops": {
+		"eyebrow": "NOSTOS · CYCLOPS ISLAND BLOCKOUT 01",
+		"title": "Cyclops Island",
+		"objective": {
+			"coast": "Follow the coastal causeway to the cave mouth",
+			"entrance": "Pass through the doorway into the giant's cave",
+			"interior": "Go around the boulder and reach the sheep pen",
+			"complete": "Route complete: coast → doorway → chamber"
+		},
+		"zone": {
+			"coast": "COAST",
+			"entrance": "DOORWAY",
+			"interior": "CHAMBER",
+			"complete": "ROUTE COMPLETE"
+		},
+		"controls": "WASD move · Shift fast walk · Drag to look · Esc pause · R restart",
+		"pause": {
+			"title": "Paused",
+			"hint": "Esc or Space to continue · R to restart"
+		},
+		"completeTitle": "Blockout route complete",
+		"restart": "Press R to start again from the coast"
+	},
 	"front": {
 		"name": "Ponlai",
 		"load": {
