@@ -1,4 +1,4 @@
-// The cyclops chapter's minimal DOM HUD. Words come from the game's typed i18n catalogues.
+// The cyclops chapter's minimal DOM HUD, with words from the game's typed i18n catalogues.
 import { el, flag, text } from '../ui/dom.ts';
 import { locale, t } from '../ui/i18n/i18n.ts';
 import type { CyclopsZone } from './CyclopsWorld.ts';
